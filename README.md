@@ -54,7 +54,7 @@ curl -fsSL https://nabi.sh | sh
 Windows (PowerShell):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -c "irm https://nabi.sh/install.ps1 | iex"
+powershell -ExecutionPolicy Bypass -c "[Net.ServicePointManager]::SecurityProtocol = 'Tls12'; irm https://nabi.sh/install.ps1 | iex"
 ```
 
 More at <https://nabi-lang.org/download>. The extension finds `nabils` on
