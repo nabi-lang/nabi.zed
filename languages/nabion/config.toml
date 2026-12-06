@@ -1,6 +1,6 @@
 name = "NABION"
 grammar = "nabion"
-path_suffixes = ["nabion", "nabi.lock"]
+path_suffixes = ["nabion"]
 line_comments = ["// "]
 block_comment = { start = "/*", prefix = "* ", end = "*/", tab_size = 1 }
 tab_size = 4

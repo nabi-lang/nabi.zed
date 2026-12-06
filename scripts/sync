@@ -1,6 +1,7 @@
 #!/bin/sh
-# Writes highlights.scm and injections.scm of languages/nabi and
-# languages/nabion from nabi-syntax's tree-sitter queries, renaming
+# Writes highlights.scm and injections.scm of languages/nabi,
+# languages/nabion and languages/nabi-lock (the nabion grammar's, for
+# nabi.lock) from nabi-syntax's tree-sitter queries, renaming
 # captures to the names Zed themes style, and keeps the grammar revs in
 # extension.toml on the commit in nabi-syntax.rev.
 #
@@ -116,6 +117,8 @@ for lang in nabi nabion; do
 		cat "$tmp/i.scm"
 	} >"$tmp/languages/$lang/injections.scm"
 done
+mkdir -p "$tmp/languages/nabi-lock"
+cp "$tmp/languages/nabion/highlights.scm" "$tmp/languages/nabion/injections.scm" "$tmp/languages/nabi-lock/"
 
 # rev = "..." under [grammars.nabi] and [grammars.nabion].
 awk -v rev="$rev" '
@@ -126,7 +129,7 @@ awk -v rev="$rev" '
 
 if [ -n "$check" ]; then
 	status=0
-	for lang in nabi nabion; do
+	for lang in nabi nabion nabi-lock; do
 		for q in highlights injections; do
 			f=languages/$lang/$q.scm
 			cmp -s "$tmp/$f" "$root/$f" || { echo "$f differs from nabi-syntax; run scripts/sync"; status=1; }
@@ -137,7 +140,7 @@ if [ -n "$check" ]; then
 	exit $status
 fi
 
-for lang in nabi nabion; do
+for lang in nabi nabion nabi-lock; do
 	cp "$tmp/languages/$lang/highlights.scm" "$tmp/languages/$lang/injections.scm" "$root/languages/$lang/"
 done
 cp "$tmp/extension.toml" "$root/extension.toml"

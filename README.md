@@ -5,7 +5,8 @@
 [![CI](https://github.com/nabi-lang/nabi.zed/actions/workflows/ci.yml/badge.svg)](https://github.com/nabi-lang/nabi.zed/actions/workflows/ci.yml) [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
 
 Nabi language support for [Zed](https://zed.dev): tree-sitter highlighting
-for `.nabi` and `.nabion`, and the Nabi language server `nabils`.
+for `.nabi` and `.nabion`, run buttons for programs and tests, and the Nabi
+language server `nabils`.
 
 ## Features
 
@@ -13,6 +14,15 @@ for `.nabi` and `.nabion`, and the Nabi language server `nabils`.
   and comment toggling, from the
   [nabi-syntax](https://github.com/nabi-lang/nabi-syntax) tree-sitter grammars.
 - NABION for `.nabion` files and `nabi.lock`.
+- Run buttons (runnables) in the gutter:
+  - `fn main`: `nabi run <file>`
+  - a `#[test]` at the top of a file: `nabi test <file> <name>`
+  - a `#[test]` in an inline module: `nabi test <file> <module>::<name>`
+  - `mod tests { .. }`: `nabi test <file> tests::`
+
+  `nabi test` keeps the tests whose name contains the filter, so a short
+  name can run a few more. **task: spawn** also offers `nabi build`,
+  `nabi check`, `nabi run` and `nabi test` from the file's directory.
 - From `nabils`, over LSP:
   - diagnostics as you type
   - hover
@@ -26,6 +36,8 @@ for `.nabi` and `.nabion`, and the Nabi language server `nabils`.
     keywords and operators
   - signature help
   - quick fixes, including `nabi add` for a missing package
+  - syntax errors in `.nabion` files such as `nabi.nabion` (`nabi.lock` is
+    its own language, Nabi Lock, and stays off the server)
 
 ## Install
 
@@ -73,6 +85,14 @@ In Zed's `settings.json`:
         "path": "/path/to/nabils",
         "arguments": [],
         "env": {}
+      },
+      "settings": {
+        "checkOn": "change",
+        "inlayHints": true,
+        "packageDiagnostics": true,
+        "cfg": [],
+        "features": [],
+        "lints": { "dead_code": "allow" }
       }
     }
   },
@@ -84,12 +104,23 @@ In Zed's `settings.json`:
 }
 ```
 
-| Setting                          | Description                                                 |
-| -------------------------------- | ----------------------------------------------------------- |
-| `lsp.nabils.binary.path`         | Path to `nabils`, if it is not on `PATH`.                   |
-| `lsp.nabils.binary.arguments`    | Arguments for `nabils`. Default: none.                      |
-| `lsp.nabils.binary.env`          | Extra environment for `nabils`.                             |
-| `languages.Nabi.semantic_tokens` | `"combined"` layers `nabils` semantic tokens on tree-sitter. |
+| Setting                                  | Description                                                               |
+| ---------------------------------------- | ------------------------------------------------------------------------- |
+| `lsp.nabils.binary.path`                 | Path to `nabils`, if it is not on `PATH`.                                 |
+| `lsp.nabils.binary.arguments`            | Arguments for `nabils`. Default: none.                                    |
+| `lsp.nabils.binary.env`                  | Extra environment for `nabils`.                                           |
+| `lsp.nabils.settings.checkOn`            | `"change"` (default): check while typing. `"save"`: once a file is saved. |
+| `lsp.nabils.settings.inlayHints`         | `false` turns inlay hints off. Default `true`.                            |
+| `lsp.nabils.settings.packageDiagnostics` | `false`: diagnostics of open files only. Default `true`.                  |
+| `lsp.nabils.settings.cfg`                | Extra `--cfg` flags for every check, as `flag` or `key=value`.            |
+| `lsp.nabils.settings.features`           | Package features to check with (`--cfg=feature=<name>` each).             |
+| `lsp.nabils.settings.lints`              | Lint levels over the command line's: `"allow"`, `"warn"` or `"deny"`.     |
+| `languages.Nabi.semantic_tokens`         | `"combined"` layers `nabils` semantic tokens on tree-sitter.              |
+
+`lsp.nabils.settings` reaches the server as its `nabi` section, at start
+and on every change, with no restart; a `nabils` from before settings
+ignores it. `lsp.nabils.initialization_options`, if set, is sent at start
+instead.
 
 To turn the language server off:
 

@@ -3,7 +3,7 @@ name = "Nabi"
 version = "0.1.0"
 schema_version = 1
 authors = ["Han Damin <miniex@daminstudio.net>"]
-description = "Nabi language support: tree-sitter highlighting for .nabi and .nabion, and the nabils language server."
+description = "Nabi language support: tree-sitter highlighting for .nabi and .nabion, runnables, and the nabils language server."
 repository = "https://github.com/nabi-lang/nabi.zed"
 
 [grammars.nabi]
@@ -18,7 +18,8 @@ path = "tree-sitter/nabion"
 
 [language_servers.nabils]
 name = "nabils"
-languages = ["Nabi"]
+languages = ["Nabi", "NABION"]
 
 [language_servers.nabils.language_ids]
 "Nabi" = "nabi"
+"NABION" = "nabion"
