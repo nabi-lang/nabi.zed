@@ -73,6 +73,8 @@ jobs:
         run: cargo clippy --target wasm32-wasip2 -- -D warnings
       - name: Build with cargo build
         run: cargo build --release --target wasm32-wasip2
+      - name: Test with cargo test
+        run: cargo test
 
   # The one required check (rulesets/main.json): passes when every job
   # passed or was skipped.

@@ -27,12 +27,15 @@ if [ -z "$ts" ]; then
 fi
 
 status=0
-for lang in nabi nabion; do
+# languages/nabi-lock (nabi.lock) uses the nabion grammar.
+for dir in nabi nabion nabi-lock; do
+	lang=$dir
+	[ "$dir" = nabi-lock ] && lang=nabion
 	set -- "$syntax"/corpus/*."$lang" "$syntax"/tree-sitter/"$lang"/test/highlight/*."$lang"
 	files=
 	for f; do [ -f "$f" ] && files="$files $f"; done
-	for q in "$root"/languages/"$lang"/*.scm; do
-		name=languages/$lang/$(basename "$q")
+	for q in "$root"/languages/"$dir"/*.scm; do
+		name=languages/$dir/$(basename "$q")
 		# shellcheck disable=SC2086
 		if out=$("$ts" query -p "$syntax/tree-sitter/$lang" "$q" $files 2>&1); then
 			n=$(printf '%s\n' "$out" | grep -a -c 'capture:' || true)

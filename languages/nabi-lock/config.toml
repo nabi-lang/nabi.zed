@@ -1,0 +1,15 @@
+# nabi.lock is NABION, but nabils serves only .nabion files: a language
+# of its own keeps it off the server.
+name = "Nabi Lock"
+grammar = "nabion"
+path_suffixes = ["nabi.lock"]
+line_comments = ["// "]
+block_comment = { start = "/*", prefix = "* ", end = "*/", tab_size = 1 }
+tab_size = 4
+hard_tabs = false
+brackets = [
+    { start = "{", end = "}", close = true, newline = true },
+    { start = "[", end = "]", close = true, newline = true },
+    { start = "(", end = ")", close = true, newline = true },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+]

@@ -1,8 +1,16 @@
-//! Zed extension for Nabi: starts `nabils`, the Nabi language server.
+//! Zed extension for Nabi: starts `nabils`, the Nabi language server,
+//! and hands it `lsp.nabils.settings` as its `nabi` settings section.
 
-use zed_extension_api::{self as zed, LanguageServerId, Result, settings::LspSettings};
+use zed_extension_api::{
+    self as zed, LanguageServerId, Result,
+    serde_json::{Map, Value},
+    settings::LspSettings,
+};
 
 const SERVER: &str = "nabils";
+
+/// The settings section nabils asks for in `workspace/configuration`.
+const SECTION: &str = "nabi";
 
 struct Nabi;
 
@@ -53,21 +61,53 @@ impl zed::Extension for Nabi {
         &mut self,
         _id: &LanguageServerId,
         worktree: &zed::Worktree,
-    ) -> Result<Option<zed::serde_json::Value>> {
-        Ok(LspSettings::for_worktree(SERVER, worktree)
-            .ok()
-            .and_then(|s| s.initialization_options))
+    ) -> Result<Option<Value>> {
+        // initialization_options win; else the settings, so nabils has
+        // them before it first asks.
+        let lsp = LspSettings::for_worktree(SERVER, worktree).ok();
+        Ok(lsp.and_then(|s| s.initialization_options.or(s.settings)))
     }
 
     fn language_server_workspace_configuration(
         &mut self,
         _id: &LanguageServerId,
         worktree: &zed::Worktree,
-    ) -> Result<Option<zed::serde_json::Value>> {
+    ) -> Result<Option<Value>> {
+        // Zed answers a `workspace/configuration` item with the key named
+        // by its section, so the settings go under `nabi`.
         Ok(LspSettings::for_worktree(SERVER, worktree)
             .ok()
-            .and_then(|s| s.settings))
+            .and_then(|s| s.settings)
+            .map(section))
     }
 }
 
+/// `settings` under the `nabi` key, unless they are there already.
+fn section(settings: Value) -> Value {
+    if settings.get(SECTION).is_some_and(Value::is_object) {
+        return settings;
+    }
+    let mut out = Map::new();
+    out.insert(SECTION.to_owned(), settings);
+    Value::Object(out)
+}
+
 zed::register_extension!(Nabi);
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use zed_extension_api::serde_json::json;
+
+    #[test]
+    fn section_wraps_bare_settings() {
+        let bare = json!({"checkOn": "save"});
+        assert_eq!(section(bare), json!({"nabi": {"checkOn": "save"}}));
+    }
+
+    #[test]
+    fn section_keeps_wrapped_settings() {
+        let wrapped = json!({"nabi": {"inlayHints": false}});
+        assert_eq!(section(wrapped.clone()), wrapped);
+    }
+}

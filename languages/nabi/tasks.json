@@ -1,0 +1,85 @@
+[
+  {
+    "label": "nabi run ${ZED_FILENAME}",
+    "command": "nabi",
+    "args": [
+      "run",
+      "${ZED_FILENAME}"
+    ],
+    "cwd": "${ZED_DIRNAME}",
+    "tags": [
+      "nabi-main"
+    ]
+  },
+  {
+    "label": "nabi test ${ZED_CUSTOM_nabi_test}",
+    "command": "nabi",
+    "args": [
+      "test",
+      "${ZED_FILENAME}",
+      "${ZED_CUSTOM_nabi_test}"
+    ],
+    "cwd": "${ZED_DIRNAME}",
+    "tags": [
+      "nabi-test"
+    ]
+  },
+  {
+    "label": "nabi test ${ZED_CUSTOM_nabi_test_module}::${ZED_CUSTOM_nabi_test}",
+    "command": "nabi",
+    "args": [
+      "test",
+      "${ZED_FILENAME}",
+      "${ZED_CUSTOM_nabi_test_module}::${ZED_CUSTOM_nabi_test}"
+    ],
+    "cwd": "${ZED_DIRNAME}",
+    "tags": [
+      "nabi-module-test"
+    ]
+  },
+  {
+    "label": "nabi test ${ZED_CUSTOM_nabi_test_module}::",
+    "command": "nabi",
+    "args": [
+      "test",
+      "${ZED_FILENAME}",
+      "${ZED_CUSTOM_nabi_test_module}::"
+    ],
+    "cwd": "${ZED_DIRNAME}",
+    "tags": [
+      "nabi-module-tests"
+    ]
+  },
+  {
+    "label": "nabi build",
+    "command": "nabi",
+    "args": [
+      "build"
+    ],
+    "cwd": "${ZED_DIRNAME}"
+  },
+  {
+    "label": "nabi check",
+    "command": "nabi",
+    "args": [
+      "check"
+    ],
+    "cwd": "${ZED_DIRNAME}"
+  },
+  {
+    "label": "nabi run",
+    "command": "nabi",
+    "args": [
+      "run"
+    ],
+    "cwd": "${ZED_DIRNAME}"
+  },
+  {
+    "label": "nabi test",
+    "command": "nabi",
+    "args": [
+      "test"
+    ],
+    "cwd": "${ZED_DIRNAME}"
+  }
+]
