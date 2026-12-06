@@ -36,8 +36,11 @@ language server `nabils`.
     keywords and operators
   - signature help
   - quick fixes, including `nabi add` for a missing package
-  - syntax errors in `.nabion` files such as `nabi.nabion` (`nabi.lock` is
-    its own language, Nabi Lock, and stays off the server)
+  - syntax errors in `.nabion` files such as `nabi.nabion` and in
+    `nabi.lock` (its own language, Nabi Lock, served as NABION)
+  - in `nabi.nabion` and `nabi.lock`: completion of keys, and of package
+    names, versions and features from the cached package index; hover on
+    a dependency shows its latest version
 
 ## Install
 

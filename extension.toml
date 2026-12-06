@@ -18,8 +18,9 @@ path = "tree-sitter/nabion"
 
 [language_servers.nabils]
 name = "nabils"
-languages = ["Nabi", "NABION"]
+languages = ["Nabi", "NABION", "Nabi Lock"]
 
 [language_servers.nabils.language_ids]
 "Nabi" = "nabi"
 "NABION" = "nabion"
+"Nabi Lock" = "nabion"

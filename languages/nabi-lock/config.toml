@@ -1,5 +1,6 @@
-# nabi.lock is NABION, but nabils serves only .nabion files: a language
-# of its own keeps it off the server.
+# nabi.lock is NABION, in a language of its own so it is not matched by
+# suffix alone. nabils serves it as NABION (language id `nabion`); one
+# from before nabi-lang/nabi#243 checks it as Nabi source.
 name = "Nabi Lock"
 grammar = "nabion"
 path_suffixes = ["nabi.lock"]
@@ -7,6 +8,8 @@ line_comments = ["// "]
 block_comment = { start = "/*", prefix = "* ", end = "*/", tab_size = 1 }
 tab_size = 4
 hard_tabs = false
+# Package names hold `-`.
+completion_query_characters = ["-"]
 brackets = [
     { start = "{", end = "}", close = true, newline = true },
     { start = "[", end = "]", close = true, newline = true },
