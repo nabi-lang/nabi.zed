@@ -81,5 +81,21 @@
       "test"
     ],
     "cwd": "${ZED_DIRNAME}"
+  },
+  {
+    "label": "nabi fmt",
+    "command": "nabi",
+    "args": [
+      "fmt"
+    ],
+    "cwd": "${ZED_DIRNAME}"
+  },
+  {
+    "label": "nabi lint",
+    "command": "nabi",
+    "args": [
+      "lint"
+    ],
+    "cwd": "${ZED_DIRNAME}"
   }
 ]

@@ -22,7 +22,8 @@ language server `nabils`.
 
   `nabi test` keeps the tests whose name contains the filter, so a short
   name can run a few more. **task: spawn** also offers `nabi build`,
-  `nabi check`, `nabi run` and `nabi test` from the file's directory.
+  `nabi check`, `nabi run`, `nabi test`, `nabi fmt` and `nabi lint` from
+  the file's directory.
 - From `nabils`, over LSP:
   - diagnostics as you type
   - hover
