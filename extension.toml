@@ -1,6 +1,6 @@
 id = "nabi"
 name = "Nabi"
-version = "0.1.0"
+version = "0.1.1"
 schema_version = 1
 authors = ["Han Damin <miniex@daminstudio.net>"]
 description = "Nabi language support: tree-sitter highlighting for .nabi and .nabion, runnables, and the nabils language server."

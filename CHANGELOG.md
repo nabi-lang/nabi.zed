@@ -2,6 +2,12 @@
 
 All notable changes to this extension. Versions follow semver, independent of the Nabi toolchain.
 
+## 0.1.1 (2026-12-09)
+
+- Runnables, and tasks for `nabi fmt` and `nabi lint`.
+- Settings passed through to `nabils`; `.nabion` files and `nabi.lock`
+  are served by the language server.
+
 ## 0.1.0 (2026-11-23)
 
 First release.
